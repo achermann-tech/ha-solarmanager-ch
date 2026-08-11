@@ -181,13 +181,14 @@ class PowerSensor(SolarManagerSensor):
         _LOGGER.info("SOLAR: unique_id {}_{}".format("overall", self.context))
         # Return a unique_id based on the serial number
         return "{}_{}".format("overall", self.context)
-
+        
 
 class BatterySensor(SolarManagerSensor):
     def __init__(self, coordinator: DataUpdateCoordinator, context: Any = None) -> None:
         super().__init__(coordinator, context)
 
         self.context = context
+        self.device_id = "overall"
         self.entity_description = SensorEntityDescription(key=self.context, 
                                                           device_class=SensorDeviceClass.BATTERY, 
                                                           native_unit_of_measurement=PERCENTAGE, 
@@ -200,6 +201,10 @@ class BatterySensor(SolarManagerSensor):
         self._attr_native_value = getattr(self.coordinator.data['gateway'], self.context)
         self.async_write_ha_state()
 
+        @property
+        def unique_id(self):
+            # Return a unique_id based on the serial number
+            return "{}_{}".format("overall", self.context)
 
 class EnergySensor(SolarManagerSensor):
     def __init__(self, coordinator: DataUpdateCoordinator, context: Any = None) -> None:
