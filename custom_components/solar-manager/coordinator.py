@@ -3,7 +3,6 @@ import logging
 from datetime import timedelta
 from typing import Callable, Awaitable, Coroutine, Any
 
-from homeassistant.components.rainmachine import CONF_SOLARRAD
 from homeassistant.const import CONF_USERNAME, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.debounce import Debouncer
